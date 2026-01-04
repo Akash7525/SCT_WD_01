@@ -1,0 +1,256 @@
+/*
+    CSS Styling for Shiva's Portfolio
+    Dark Theme, Modern, Clean Design
+*/
+
+/* 1. CSS Variables and Global Reset */
+:root {
+    /* Color Palette */
+    --primary-color: #007BFF; /* Vibrant Blue Accent */
+    --secondary-color: #FFC107; /* Yellow for button hover/highlights */
+    --bg-dark: #121212; /* Deep background */
+    --bg-card: #1E1E1E; /* Lighter background for cards and sections */
+    --text-light: #E0E0E0;
+    --text-muted: #B0B0B0;
+
+    /* Spacing & Typography */
+    --font-family: 'Poppins', sans-serif;
+    --spacing-md: 2rem;
+    --spacing-lg: 4rem;
+
+    /* Transitions */
+    --transition-speed: 0.3s ease; /* Consistent smooth speed */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth; /* Smooth scrolling between sections */
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    font-family: var(--font-family);
+    line-height: 1.6;
+    font-size: 1.1rem;
+}
+
+/* Base Styles & Typography */
+a {
+    text-decoration: none;
+    transition: color var(--transition-speed);
+}
+h2 {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+}
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+.section-padding {
+    padding: var(--spacing-lg) 0;
+    min-height: 100vh;
+}
+
+/* 2. Navigation Bar (Fixed & Smooth) */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(18, 18, 18, 0.95); /* Dark fixed background */
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+    border-bottom: 1px solid var(--bg-card);
+}
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+}
+.logo a {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+.navbar ul {
+    list-style: none;
+    display: flex;
+}
+.navbar ul li {
+    margin-left: var(--spacing-md);
+}
+.navbar ul li a {
+    color: var(--text-light);
+    position: relative;
+    padding-bottom: 5px;
+}
+
+/* Navigation Behavior Explanation (See Section Below) */
+.navbar ul li a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary-color);
+    bottom: 0;
+    left: 0;
+    transition: width var(--transition-speed);
+}
+.navbar ul li a:hover::after {
+    width: 100%;
+}
+
+/* 3. Hero Section */
+.hero-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-lg);
+    padding-top: 100px;
+}
+.hero-content .title {
+    font-size: 3.5rem;
+    color: var(--primary-color);
+    text-transform: uppercase;
+}
+
+
+@keyframes pulse {
+    from { box-shadow: 0 0 10px var(--primary-color); }
+    to { box-shadow: 0 0 30px rgba(0, 123, 255, 0.5); }
+}
+.cta-button {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: var(--bg-dark);
+    padding: 0.75rem 1.5rem;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: background-color var(--transition-speed), transform var(--transition-speed);
+}
+.cta-button:hover {
+    background-color: var(--secondary-color);
+    transform: translateY(-3px); /* Subtle lift animation */
+}
+
+/* 4. Skills Section */
+#skills {
+    background-color: var(--bg-card);
+}
+.skills-grid {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-md);
+    flex-wrap: wrap;
+}
+.skill-card {
+    background-color: var(--bg-dark);
+    padding: var(--spacing-md);
+    border-radius: 10px;
+    width: 300px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+}
+.skill-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0, 123, 255, 0.3);
+}
+.skill-card .icon { font-size: 3rem; display: block; }
+
+/* 5. Projects Section */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-md);
+}
+.project-card {
+    background-color: var(--bg-card);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: box-shadow var(--transition-speed);
+}
+.project-card:hover {
+    box-shadow: 0 0 30px rgba(255, 193, 7, 0.2);
+}
+.project-image.placeholder {
+    height: 200px;
+    background-color: var(--bg-dark);
+    border-bottom: 3px solid var(--primary-color);
+}
+
+/* 6. Contact Section */
+.contact-links {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+.contact-link {
+    border: 2px solid var(--primary-color);
+    padding: 0.75rem 1.5rem;
+    border-radius: 5px;
+    transition: background-color var(--transition-speed);
+}
+.contact-link:hover {
+    background-color: var(--primary-color);
+    color: var(--bg-dark);
+}
+.contact-form {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.contact-form input, .contact-form textarea {
+    padding: 1rem;
+    border: 1px solid var(--bg-card);
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    border-radius: 5px;
+    transition: border-color var(--transition-speed);
+}
+.contact-form input:focus, .contact-form textarea:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+/* 7. Responsive Design (Flexbox and Media Queries) */
+@media (max-width: 768px) {
+    .navbar .container {
+        flex-direction: column; /* Stack logo and menu */
+    }
+    .navbar ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .hero-content {
+        flex-direction: column; /* Stack image and text */
+        text-align: center;
+    }
+    .hero-content h2, .hero-content .title, .hero-content .greeting {
+        text-align: center;
+    }
+    .placeholder-circle {
+        width: 200px;
+        height: 200px;
+    }
+    .contact-links {
+        flex-direction: column;
+        align-items: center;
+    }
+    .contact-link {
+        width: 100%;
+        max-width: 300px;
+    }
+}
